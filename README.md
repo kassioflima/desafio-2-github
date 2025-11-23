@@ -1,70 +1,112 @@
-# Getting Started with Create React App
+# Desafio GitHub Wiki - React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicação web desenvolvida em React para buscar e listar repositórios do GitHub utilizando a API pública do GitHub.
 
-## Available Scripts
+## 🚀 Tecnologias Utilizadas
 
-In the project directory, you can run:
+- **React 19.2.0** - Biblioteca JavaScript para construção de interfaces
+- **Axios 1.13.2** - Cliente HTTP para realizar requisições à API do GitHub
+- **Styled Components 6.1.19** - Biblioteca para estilização de componentes com CSS-in-JS
+- **React Scripts 5.0.1** - Configuração e scripts do Create React App
 
-### `npm start`
+## 📚 Conceitos Aplicados e Aprendidos
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 1. **React Hooks**
+- **useState**: Gerenciamento de estado local dos componentes
+  - Estado para armazenar o valor do input (`currentRepo`)
+  - Estado para armazenar a lista de repositórios (`repos`)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 2. **Componentização**
+- Divisão da aplicação em componentes reutilizáveis:
+  - `Input`: Campo de entrada de texto
+  - `ItemRepo`: Card de exibição de cada repositório
+  - `BottonContainer`: Botão de busca
+  - `App`: Componente principal que gerencia o estado
 
-### `npm test`
+### 3. **Comunicação entre Componentes**
+- **Props**: Passagem de dados e funções entre componentes pai e filho
+  - Envio de dados do repositório para `ItemRepo`
+  - Envio da função `handleRemoveRepo` para permitir remoção
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 4. **Consumo de API REST**
+- Integração com a API do GitHub usando Axios
+- Endpoint utilizado: `https://api.github.com/repos/{usuario}/{repositorio}`
+- Requisições assíncronas com `async/await`
 
-### `npm run build`
+### 5. **Tratamento de Erros**
+- Implementação de `try-catch` para capturar erros de requisição
+- Feedback ao usuário através de alertas
+- Validação de repositórios duplicados
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 6. **Styled Components**
+- CSS-in-JS para estilização de componentes
+- Criação de componentes estilizados isolados
+- Escopo local de estilos evitando conflitos
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 7. **Manipulação de Arrays**
+- **map()**: Renderização de lista de repositórios
+- **filter()**: Remoção de repositórios da lista
+- **find()**: Verificação de duplicatas
+- **Spread operator (...)**: Adição de novos itens mantendo imutabilidade
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 8. **Eventos e Handlers**
+- `onChange`: Captura de mudanças no input
+- `onClick`: Ações de buscar e remover repositórios
+- `preventDefault`: Prevenção de comportamento padrão de links
 
-### `npm run eject`
+### 9. **Renderização Condicional**
+- Renderização dinâmica da lista de repositórios
+- Uso de `key` prop para otimização de renderização
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🛠️ Funcionalidades
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- ✅ Buscar repositórios do GitHub por nome (formato: `usuario/repositorio`)
+- ✅ Listar repositórios encontrados
+- ✅ Exibir informações do repositório (nome, nome completo)
+- ✅ Link direto para visualizar o repositório no GitHub
+- ✅ Remover repositórios da lista
+- ✅ Validação de repositórios duplicados
+- ✅ Tratamento de erros (repositório não encontrado)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📦 Como Executar
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Clone o repositório:
+```bash
+git clone https://github.com/kassioflima/desafio-2-github.git
+```
 
-## Learn More
+2. Instale as dependências:
+```bash
+npm install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. Execute o projeto:
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. Acesse no navegador:
+```
+http://localhost:3000
+```
 
-### Code Splitting
+## 📝 Como Usar
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Digite o nome do repositório no formato `usuario/repositorio` (ex: `facebook/react`)
+2. Clique no botão de busca
+3. O repositório será adicionado à lista
+4. Para remover, clique no link "Remove" do repositório desejado
 
-### Analyzing the Bundle Size
+## 🎯 Aprendizados Principais
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Estruturação de projetos React com componentização adequada
+- Gerenciamento de estado com hooks
+- Integração com APIs externas
+- Boas práticas de tratamento de erros
+- Manipulação eficiente de arrays e objetos
+- Estilização com CSS-in-JS
+- Comunicação entre componentes através de props
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Desenvolvido como parte do desafio de aprendizado React** 🚀
